@@ -1,0 +1,10 @@
+﻿{% extends "base.html" %}
+{% block title %}Тема №{{ pk }}{% endblock %}
+{% block breadcrumbs %}{{ block.super }}
+<li class="breadcrumb-item"><a href="{% url 'topic_list' %}">Темы</a></li>
+<li class="breadcrumb-item active" aria-current="page">Тема №{{ pk }}</li>
+{% endblock %}
+{% block content %}
+<h1 class="h3">Тема №{{ pk }}</h1>
+<p class="text-muted">Раздел в разработке.</p>
+{% endblock %}
