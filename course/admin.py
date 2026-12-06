@@ -1,3 +1,6 @@
-from django.contrib import admin
+﻿from django.contrib import admin
 
-# Register your models here.
+from .models import Lesson, Topic
+
+# Временная регистрация тем и лекций курса
+admin.site.register([Topic, Lesson])

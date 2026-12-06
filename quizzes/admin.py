@@ -1,3 +1,6 @@
-from django.contrib import admin
+﻿from django.contrib import admin
 
-# Register your models here.
+from .models import Answer, Attempt, Option, Question, Quiz
+
+# Временная регистрация тестов, вопросов и попыток
+admin.site.register([Quiz, Question, Option, Attempt, Answer])

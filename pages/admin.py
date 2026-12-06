@@ -1,3 +1,6 @@
-from django.contrib import admin
+﻿from django.contrib import admin
 
-# Register your models here.
+from .models import FaqItem, Feedback, News, Term
+
+# Временная регистрация публичных разделов и обращений
+admin.site.register([News, Term, FaqItem, Feedback])
