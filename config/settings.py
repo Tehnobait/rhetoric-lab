@@ -1,4 +1,4 @@
-import os
+﻿import os
 from pathlib import Path
 
 from django.contrib.messages import constants as message_constants
@@ -106,7 +106,8 @@ STORAGES = {
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "/"
+LOGIN_REDIRECT_URL = "cabinet"
+LOGOUT_REDIRECT_URL = "home"
 
 # в Bootstrap красное уведомление называется danger, а не error
 MESSAGE_TAGS = {message_constants.ERROR: "danger"}
