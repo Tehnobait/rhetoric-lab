@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict BgfF1TIXZiPCA6kn4sfm7cX1vOcEynBnmUO2NFRgNf4yUbH8XnoxVRAY8A5XKeN
+\restrict Ih8KdOaMj6mJlXUl5pao0IR7xxqk1dj50eteQhSMGeIfGlwbdB0qnQMyHBIWTp8
 
 -- Dumped from database version 17.12
 -- Dumped by pg_dump version 17.12
@@ -2289,5 +2289,5 @@ ALTER TABLE ONLY public.quizzes_quiz
 -- PostgreSQL database dump complete
 --
 
-\unrestrict BgfF1TIXZiPCA6kn4sfm7cX1vOcEynBnmUO2NFRgNf4yUbH8XnoxVRAY8A5XKeN
+\unrestrict Ih8KdOaMj6mJlXUl5pao0IR7xxqk1dj50eteQhSMGeIfGlwbdB0qnQMyHBIWTp8
 
