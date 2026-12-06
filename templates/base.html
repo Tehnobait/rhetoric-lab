@@ -1,0 +1,44 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Риторика{% endblock %} – учебное приложение</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  {% include "includes/menu.html" %}
+  <main class="container flex-grow-1 py-3">
+    <nav aria-label="Навигационная цепочка">
+      <ol class="breadcrumb">
+        {% block breadcrumbs %}
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+        {% endblock %}
+      </ol>
+    </nav>
+    {% block content %}{% endblock %}
+  </main>
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    {% for message in messages %}
+    <div class="toast text-bg-{{ message.level_tag|default:'info' }} border-0"
+         role="alert" aria-live="assertive" data-bs-delay="5000">
+      <div class="d-flex">
+        <div class="toast-body">{{ message }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                data-bs-dismiss="toast" aria-label="Закрыть"></button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <footer class="bg-dark text-light py-3 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between small">
+      <span>Учебное приложение по риторике, 2026</span>
+      <span>Автор: Бразицкий П.А.</span>
+    </div>
+  </footer>
+  <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

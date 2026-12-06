@@ -1,0 +1,39 @@
+﻿{% with current=request.resolver_match.url_name %}
+<nav class="navbar navbar-expand-xl navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">Риторика</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mainMenu" aria-controls="mainMenu"
+            aria-expanded="false" aria-label="Открыть меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainMenu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link{% if current == 'home' %} active{% endif %}" href="{% url 'home' %}">Главная</a></li>
+        <li class="nav-item"><a class="nav-link{% if current == 'about' %} active{% endif %}" href="{% url 'about' %}">О курсе</a></li>
+        <li class="nav-item"><a class="nav-link{% if current == 'topic_list' or current == 'topic_detail' %} active{% endif %}" href="{% url 'topic_list' %}">Темы</a></li>
+        <li class="nav-item"><a class="nav-link{% if current == 'trainer' %} active{% endif %}" href="{% url 'trainer' %}">Тренажёр</a></li>
+        <li class="nav-item"><a class="nav-link{% if current == 'glossary' %} active{% endif %}" href="{% url 'glossary' %}">Словарь</a></li>
+        <li class="nav-item"><a class="nav-link{% if current == 'news_list' or current == 'news_detail' %} active{% endif %}" href="{% url 'news_list' %}">Объявления</a></li>
+        <li class="nav-item"><a class="nav-link{% if current == 'faq' %} active{% endif %}" href="{% url 'faq' %}">Вопросы и ответы</a></li>
+        <li class="nav-item"><a class="nav-link{% if current == 'teachers' %} active{% endif %}" href="{% url 'teachers' %}">Преподаватели</a></li>
+        <li class="nav-item"><a class="nav-link{% if current == 'contacts' %} active{% endif %}" href="{% url 'contacts' %}">Контакты</a></li>
+      </ul>
+      <ul class="navbar-nav">
+        {% if user.is_authenticated %}
+        <li class="nav-item"><a class="nav-link{% if current == 'cabinet' %} active{% endif %}" href="{% url 'cabinet' %}">Кабинет</a></li>
+        <li class="nav-item">
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link nav-link">Выход</button>
+          </form>
+        </li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link{% if current == 'register' %} active{% endif %}" href="{% url 'register' %}">Регистрация</a></li>
+        <li class="nav-item"><a class="nav-link{% if current == 'login' %} active{% endif %}" href="{% url 'login' %}">Вход</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+{% endwith %}
