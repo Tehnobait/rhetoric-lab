@@ -1,0 +1,4 @@
+﻿/* Уменьшенный шрифт навигации для размещения 11 пунктов в одну строку */
+.navbar .nav-link { font-size: .92rem; padding-left: .55rem; padding-right: .55rem; }
+.breadcrumb { background: #f1f3f5; padding: .5rem .9rem; border-radius: .375rem; }
+.term-word { font-weight: 600; }
