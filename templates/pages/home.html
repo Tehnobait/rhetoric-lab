@@ -1,0 +1,22 @@
+﻿{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block breadcrumbs %}
+<li class="breadcrumb-item active" aria-current="page">Главная</li>
+{% endblock %}
+{% block content %}
+<h1 class="h3">Учебное приложение по риторике</h1>
+<p>Лекции, тесты и практические задания по дисциплине «Риторика» в одном месте.
+  Студент сдаёт выступления онлайн, преподаватель проверяет их по критериям.</p>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><a class="card card-body h-100 text-decoration-none" href="{% url 'topic_list' %}">Темы курса</a></div>
+  <div class="col-md-4"><a class="card card-body h-100 text-decoration-none" href="{% url 'trainer' %}">Тренажёр темпа речи</a></div>
+  <div class="col-md-4"><a class="card card-body h-100 text-decoration-none" href="{% url 'glossary' %}">Словарь терминов</a></div>
+</div>
+<h2 class="h5">Объявления</h2>
+{% for item in news %}
+<p class="mb-1"><a href="{% url 'news_detail' item.pk %}">{{ item.title }}</a>
+  <span class="text-muted small">{{ item.published_at|date:"d.m.Y" }}</span></p>
+{% empty %}
+<p class="text-muted">Объявлений пока нет.</p>
+{% endfor %}
+{% endblock %}
