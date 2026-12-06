@@ -1,0 +1,11 @@
+﻿{% extends "base.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block breadcrumbs %}{{ block.super }}
+<li class="breadcrumb-item"><a href="{% url 'news_list' %}">Объявления</a></li>
+<li class="breadcrumb-item active" aria-current="page">{{ item.title|truncatechars:40 }}</li>
+{% endblock %}
+{% block content %}
+<h1 class="h3">{{ item.title }}</h1>
+<p class="text-muted small">{{ item.published_at|date:"d.m.Y H:i" }}</p>
+<div>{{ item.text|linebreaks }}</div>
+{% endblock %}
