@@ -1,0 +1,14 @@
+﻿{% extends "base.html" %}
+{% block title %}Регистрация студента{% endblock %}
+{% block breadcrumbs %}{{ block.super }}
+<li class="breadcrumb-item active" aria-current="page">Регистрация</li>
+{% endblock %}
+{% block content %}
+<h1 class="h3">Регистрация студента</h1>
+<form method="post" class="col-lg-5">
+  {% csrf_token %}
+  {% include "includes/form.html" %}
+  <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+  <a class="ms-2" href="{% url 'login' %}">Уже есть учётная запись</a>
+</form>
+{% endblock %}

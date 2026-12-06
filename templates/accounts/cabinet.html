@@ -1,0 +1,9 @@
+﻿{% extends "base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block breadcrumbs %}{{ block.super }}
+<li class="breadcrumb-item active" aria-current="page">Кабинет</li>
+{% endblock %}
+{% block content %}
+<h1 class="h3">Личный кабинет</h1>
+<p class="text-muted">Раздел личного кабинета в разработке (роль: {{ role|default:"не задана" }}).</p>
+{% endblock %}
