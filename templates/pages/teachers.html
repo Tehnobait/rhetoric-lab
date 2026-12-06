@@ -1,0 +1,15 @@
+﻿{% extends "base.html" %}
+{% block title %}Преподаватели{% endblock %}
+{% block breadcrumbs %}{{ block.super }}
+<li class="breadcrumb-item active" aria-current="page">Преподаватели</li>
+{% endblock %}
+{% block content %}
+<h1 class="h3">Преподаватели</h1>
+<ul class="list-group">
+  {% for person in people %}
+  <li class="list-group-item">{{ person.last_name }} {{ person.first_name }}</li>
+  {% empty %}
+  <li class="list-group-item text-muted">Список преподавателей пока пуст.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

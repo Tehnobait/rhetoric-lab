@@ -1,0 +1,14 @@
+﻿{% extends "base.html" %}
+{% block title %}Контакты{% endblock %}
+{% block breadcrumbs %}{{ block.super }}
+<li class="breadcrumb-item active" aria-current="page">Контакты</li>
+{% endblock %}
+{% block content %}
+<h1 class="h3">Контакты и обратная связь</h1>
+<p>Задайте вопрос по курсу или работе приложения. Ответ придёт на указанный e-mail.</p>
+<form method="post" class="col-lg-6" novalidate>
+  {% csrf_token %}
+  {% include "includes/form.html" %}
+  <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+{% endblock %}
