@@ -60,3 +60,44 @@ a:hover { color: var(--muiv-red-dark); }
   border-left: 3px solid var(--bs-danger);
   padding-left: 0.75rem;
 }
+
+/* Бейджи статусов работ */
+.status-badge { font-weight: 500; padding: .4em .65em; }
+.status-none { background: #eef0f3; color: #5a6270; }
+.status-review { background: #fff4d6; color: #8a5a00; }
+.status-rework { background: #fde2e4; color: #7a1325; }
+.status-accepted { background: #dff3e4; color: #1e6b34; }
+
+/* Счётчики над списком заданий */
+.stat-card {
+  background: #fff;
+  border: 1px solid #e2e6ec;
+  border-radius: .5rem;
+  padding: .75rem;
+}
+.stat-value { font-size: 1.5rem; font-weight: 600; }
+
+/* Блок «Навигация» справа, как в ЭУ МУИВ */
+.cabinet-nav .card-header {
+  background: #fff;
+  font-weight: 600;
+  border-bottom: 2px solid #9e1b32;
+}
+.nav-tree, .nav-tree ul { list-style: none; margin: 0; padding-left: 0; }
+.nav-tree ul { padding-left: 1rem; margin: .25rem 0 .5rem; }
+.nav-tree a { display: block; padding: .2rem 0; color: #333; text-decoration: none; }
+.nav-tree a:hover { color: #9e1b32; }
+.nav-tree a.active { color: #9e1b32; font-weight: 600; }
+.nav-tree-title { display: block; padding-top: .35rem; font-weight: 600; }
+
+/* Тренажёр темпа */
+.reading-text { font-size: 1.1rem; line-height: 1.7; max-width: 70ch; }
+.tempo-timer { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.tempo-result { padding: .6rem .8rem; border-radius: .4rem; }
+.tempo-ok { background: #dff3e4; color: #1e6b34; }
+.tempo-slow, .tempo-fast { background: #fff4d6; color: #8a5a00; }
+.teacher-comment {
+  background: #f6f7f9;
+  border-left: 3px solid #9e1b32;
+  padding: .5rem .75rem;
+}

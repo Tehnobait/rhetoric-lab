@@ -1,0 +1,31 @@
+﻿{% load static %}
+<div class="card tempo-trainer mb-4"
+     data-words="{{ assignment.words_count }}"
+     {% if transfer_url %}data-transfer-url="{{ transfer_url }}"{% endif %}>
+  <div class="card-body">
+    <h2 class="h5">Тренажёр темпа речи и запись выступления</h2>
+    <p class="small text-muted mb-2">
+      Нажмите «Старт» (браузер запросит доступ к микрофону) и прочитайте текст вслух
+      в спокойном темпе, затем нажмите «Стоп». Норма – 110–140 слов в минуту.
+    </p>
+    <div class="reading-text">{{ assignment.reading_text|linebreaks }}</div>
+    {% if assignment.reading_source %}
+      <p class="small text-muted">Источник: {{ assignment.reading_source }}</p>
+    {% endif %}
+    <p class="small">Слов в тексте: <strong>{{ assignment.words_count }}</strong></p>
+    <div class="d-flex gap-2 align-items-center flex-wrap">
+      <button type="button" class="btn btn-primary" data-action="start">Старт</button>
+      <button type="button" class="btn btn-outline-secondary" data-action="stop" disabled>Стоп</button>
+      <span class="tempo-timer" data-role="timer">0:00</span>
+      <span class="small text-muted" data-role="mic-status"></span>
+    </div>
+    <div class="tempo-result mt-3 d-none" data-role="result"></div>
+    <div class="mt-3 d-none" data-role="audio-wrap">
+      <div class="small fw-semibold mb-1">Ваша аудиозапись (прослушайте перед отправкой):</div>
+      <audio controls class="w-100" data-role="player"></audio>
+    </div>
+    <button type="button" class="btn btn-outline-primary mt-2 d-none" data-action="transfer">
+      Перенести результат в форму сдачи
+    </button>
+  </div>
+</div>

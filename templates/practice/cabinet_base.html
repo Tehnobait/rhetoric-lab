@@ -1,0 +1,20 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-9">
+      {% block cabinet_main %}{% endblock %}
+    </div>
+    <aside class="col-lg-3">
+      <div class="card cabinet-nav">
+        <div class="card-header">Навигация</div>
+        <div class="card-body">
+          {% block cabinet_nav %}
+            {% include "practice/_nav_student.html" %}
+          {% endblock %}
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

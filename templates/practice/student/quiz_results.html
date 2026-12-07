@@ -1,0 +1,26 @@
+﻿{% extends "practice/cabinet_base.html" %}
+{% block title %}Результаты тестов{% endblock %}
+{% block cabinet_main %}
+<h1 class="h3 mb-3">Результаты тестов</h1>
+{% if attempts %}
+<div class="table-responsive card">
+  <table class="table mb-0 align-middle">
+    <thead><tr><th>Дата</th><th>Тема</th><th>Тест</th><th class="text-end">Верно</th><th class="text-end">%</th><th>Итог</th></tr></thead>
+    <tbody>
+      {% for attempt in attempts %}
+      <tr>
+        <td class="text-nowrap">{{ attempt.created_at|date:"d.m.Y H:i" }}</td>
+        <td>{{ attempt.quiz.topic.title }}</td>
+        <td><a href="{% url 'quiz_result' attempt.pk %}">{{ attempt.quiz.title }}</a></td>
+        <td class="text-end">{{ attempt.correct_count }} / {{ attempt.total_count }}</td>
+        <td class="text-end">{{ attempt.percent }}</td>
+        <td>{% if attempt.passed %}<span class="badge status-badge status-accepted">Зачтено</span>{% else %}<span class="badge status-badge status-rework">Не зачтено</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-muted">Вы ещё не проходили тесты. <a href="{% url 'topic_list' %}">Перейти к темам</a>.</p>
+{% endif %}
+{% endblock %}

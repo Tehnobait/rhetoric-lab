@@ -1,0 +1,82 @@
+﻿{% extends "practice/cabinet_base.html" %}
+{% load static %}
+{% block title %}{{ assignment.title }}{% endblock %}
+{% block cabinet_main %}
+<p class="small text-muted mb-1">{{ assignment.topic.title }} · {{ assignment.task_type }}</p>
+<h1 class="h3 mb-3">{{ assignment.title }}</h1>
+<div class="card mb-4">
+  <div class="card-body">
+    {{ assignment.description|linebreaks }}
+    {% if assignment.due_date %}<p class="mb-0 small">Срок сдачи: {{ assignment.due_date|date:"d.m.Y" }}</p>{% endif %}
+  </div>
+</div>
+{% if assignment.task_type.needs_tempo and assignment.reading_text %}
+  {% include "practice/_tempo_trainer.html" %}
+{% endif %}
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h5 mb-0">Состояние ответа</h2>
+      {% if submission %}
+        {% include "practice/_status_badge.html" with status=submission.status %}
+      {% else %}
+        {% include "practice/_status_badge.html" with status=not_submitted %}
+      {% endif %}
+    </div>
+    {% if submission %}
+      <p class="small mb-1">Отправлена: {{ submission.submitted_at|date:"d.m.Y H:i" }}</p>
+      {% if submission.tempo_wpm %}
+        <p class="small mb-1">Темп по тренажёру: {{ submission.tempo_wpm }} слов/мин, {{ submission.duration_sec }} с</p>
+      {% endif %}
+      {% if submission.file %}
+        {% if submission.is_audio %}
+          <audio controls preload="none" class="w-100 my-2" src="{% url 'student:file' submission.pk %}"></audio>
+        {% else %}
+          <p class="small"><a href="{% url 'student:file' submission.pk %}">Открыть прикреплённый файл</a></p>
+        {% endif %}
+      {% endif %}
+      {% if submission.teacher_comment %}
+        <div class="teacher-comment mt-2">
+          <div class="small fw-semibold">Комментарий преподавателя</div>
+          {{ submission.teacher_comment|linebreaks }}
+        </div>
+      {% endif %}
+      {% if scores %}
+        <table class="table table-sm mt-2 mb-0">
+          <thead><tr><th>Критерий</th><th class="text-end">Баллы</th></tr></thead>
+          <tbody>
+            {% for score in scores %}
+            <tr><td>{{ score.criterion.title }}</td><td class="text-end">{{ score.value }} / {{ score.criterion.max_score }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% if editable %}
+<form method="post" enctype="multipart/form-data" class="card">
+  <div class="card-body">
+    <h2 class="h5">{% if submission %}Отправить исправленную работу{% else %}Сдать работу{% endif %}</h2>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">{{ form.non_field_errors|join:" " }}</div>
+    {% endif %}
+    {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Отправить на проверку</button>
+  </div>
+</form>
+{% else %}
+<div class="alert alert-success">Работа зачтена. Повторная сдача закрыта.</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/tempo.js' %}"></script>
+{% endblock %}

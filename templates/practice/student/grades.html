@@ -1,0 +1,27 @@
+﻿{% extends "practice/cabinet_base.html" %}
+{% block title %}Оценки за работы{% endblock %}
+{% block cabinet_main %}
+<h1 class="h3 mb-3">Оценки за работы</h1>
+{% for submission in submissions %}
+<div class="card mb-3">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <a href="{% url 'student:assignment' submission.assignment.pk %}">{{ submission.assignment.title }}</a>
+    {% include "practice/_status_badge.html" with status=submission.status %}
+  </div>
+  <div class="card-body">
+    <p class="small text-muted mb-2">{{ submission.assignment.topic.title }} · проверено {{ submission.reviewed_at|date:"d.m.Y" }}</p>
+    <table class="table table-sm mb-2">
+      <tbody>
+        {% for score in submission.scores.all %}
+        <tr><td>{{ score.criterion.title }}</td><td class="text-end">{{ score.value }} / {{ score.criterion.max_score }}</td></tr>
+        {% endfor %}
+      </tbody>
+      <tfoot><tr class="fw-semibold"><td>Итого</td><td class="text-end">{{ submission.total_score }} / {{ submission.max_score }}</td></tr></tfoot>
+    </table>
+    {% if submission.teacher_comment %}<div class="teacher-comment">{{ submission.teacher_comment|linebreaks }}</div>{% endif %}
+  </div>
+</div>
+{% empty %}
+<p class="text-muted">Проверенных работ пока нет.</p>
+{% endfor %}
+{% endblock %}
