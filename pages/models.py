@@ -17,10 +17,11 @@ class News(models.Model):
         return self.title
 
 
-# Термин словаря по риторике и ораторскому искусству
+# Термин словаря по риторике со ссылкой на научный или учебный словарь
 class Term(models.Model):
     word = models.CharField("термин", max_length=100, unique=True)
     definition = models.TextField("определение")
+    source = models.CharField("источник", max_length=300, blank=True)
 
     class Meta:
         verbose_name = "термин"
