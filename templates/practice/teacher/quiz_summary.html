@@ -1,0 +1,25 @@
+﻿{% extends "practice/teacher/base.html" %}
+{% block title %}Сводка по тестам{% endblock %}
+{% block cabinet_main %}
+<h1 class="h3 mb-3">Сводка по тестам</h1>
+{% include "practice/_group_filter.html" with allow_all=True %}
+<div class="card table-responsive">
+  <table class="table mb-0 align-middle">
+    <thead><tr><th>Тема</th><th>Тест</th><th class="text-end">Попыток</th><th class="text-end">Студентов</th><th class="text-end">Сдали</th><th class="text-end">Средний %</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.quiz.topic.title }}</td>
+        <td><a href="{% url 'teacher:quiz_questions' row.quiz.pk %}{% if group %}?group={{ group.pk }}{% endif %}">{{ row.quiz.title }}</a></td>
+        <td class="text-end">{{ row.attempts|default:0 }}</td>
+        <td class="text-end">{{ row.students|default:0 }}</td>
+        <td class="text-end">{{ row.passed|default:0 }}</td>
+        <td class="text-end">{% if row.avg_percent is not None %}{{ row.avg_percent|floatformat:0 }}{% else %}–{% endif %}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="text-muted">Опубликованных тестов нет.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

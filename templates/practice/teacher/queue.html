@@ -1,0 +1,26 @@
+﻿{% extends "practice/teacher/base.html" %}
+{% block title %}Работы на проверке{% endblock %}
+{% block cabinet_main %}
+<h1 class="h3 mb-3">Работы на проверке</h1>
+{% include "practice/_group_filter.html" with allow_all=True %}
+{% if submissions %}
+<div class="card table-responsive">
+  <table class="table mb-0 align-middle">
+    <thead><tr><th>Отправлена</th><th>Студент</th><th>Группа</th><th>Задание</th><th></th></tr></thead>
+    <tbody>
+      {% for sub in submissions %}
+      <tr>
+        <td class="text-nowrap">{{ sub.submitted_at|date:"d.m.Y H:i" }}</td>
+        <td><a href="{% url 'teacher:student' sub.student.pk %}">{{ sub.student.last_name }} {{ sub.student.first_name }}</a></td>
+        <td>{{ sub.student.group|default:"–" }}</td>
+        <td>{{ sub.assignment.title }}<div class="small text-muted">{{ sub.assignment.task_type }}</div></td>
+        <td class="text-end"><a class="btn btn-sm btn-primary" href="{% url 'teacher:review' sub.pk %}">Проверить</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-muted">Работ на проверке нет.</p>
+{% endif %}
+{% endblock %}

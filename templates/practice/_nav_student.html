@@ -10,6 +10,7 @@
              class="{% if current == 'trainer' %}active{% endif %}">Тренажёр темпа речи</a></li>
       <li><a href="{% url 'student:quiz_results' %}"
              class="{% if current == 'quiz_results' %}active{% endif %}">Результаты тестов</a></li>
+      <li><a href="{% url 'student:report' %}">Справка о прохождении (.docx)</a></li>
       <li><a href="{% url 'student:grades' %}"
              class="{% if current == 'grades' %}active{% endif %}">Оценки за работы</a></li>
     </ul>

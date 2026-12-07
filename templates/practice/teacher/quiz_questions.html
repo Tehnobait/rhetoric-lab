@@ -1,0 +1,24 @@
+﻿{% extends "practice/teacher/base.html" %}
+{% block title %}{{ quiz.title }} – разбор по вопросам{% endblock %}
+{% block cabinet_main %}
+<p class="small text-muted mb-1"><a href="{% url 'teacher:quiz_summary' %}">Сводка по тестам</a> · {{ quiz.topic.title }}</p>
+<h1 class="h3 mb-3">{{ quiz.title }}</h1>
+{% include "practice/_group_filter.html" with allow_all=True %}
+<p class="small text-muted">Строки с долей верных ответов ниже 40 % выделены. Сверьте такой вопрос и отмеченный верный вариант с текстом лекции.</p>
+<div class="card table-responsive">
+  <table class="table mb-0 align-middle">
+    <thead><tr><th>№</th><th>Вопрос</th><th class="text-end">Ответов</th><th class="text-end">Верных</th><th class="text-end">%</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr class="{% if row.low %}table-warning{% endif %}">
+        <td>{{ forloop.counter }}</td>
+        <td>{{ row.question.text }}</td>
+        <td class="text-end">{{ row.total }}</td>
+        <td class="text-end">{{ row.correct }}</td>
+        <td class="text-end">{% if row.rate is not None %}{{ row.rate }}{% else %}–{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

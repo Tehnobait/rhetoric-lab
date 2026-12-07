@@ -1,0 +1,45 @@
+﻿{% extends "practice/teacher/base.html" %}
+{% block title %}Ведомость группы{% endblock %}
+{% block cabinet_main %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+  <h1 class="h3 mb-3">Ведомость группы</h1>
+  {% if group %}<a class="btn btn-outline-primary btn-sm" href="{% url 'teacher:gradebook_xlsx' group.pk %}">Выгрузить в Excel</a>{% endif %}
+</div>
+{% include "practice/_group_filter.html" %}
+{% if table and table.rows %}
+<div class="card table-responsive">
+  <table class="table table-bordered mb-0 gradebook align-middle">
+    <thead>
+      <tr>
+        <th class="sticky-col">Студент</th>
+        {% for a in table.assignments %}<th title="{{ a.topic.title }}">{{ a.title }}</th>{% endfor %}
+        <th>Зачтено работ</th><th>Сдано тестов</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in table.rows %}
+      <tr>
+        <td class="sticky-col"><a href="{% url 'teacher:student' row.student.pk %}">{{ row.student.last_name }} {{ row.student.first_name|default:row.student.username }}</a></td>
+        {% for cell in row.cells %}
+        <td>
+          {% if cell.submission %}
+            <a href="{% url 'teacher:review' cell.submission.pk %}">{% include "practice/_status_badge.html" with status=cell.submission.status %}</a>
+            {% if cell.submission.total is not None %}<div class="small">{{ cell.submission.total }} / {{ cell.assignment.max_total|default:0 }}</div>{% endif %}
+          {% else %}
+            {% include "practice/_status_badge.html" with status=not_submitted %}
+          {% endif %}
+        </td>
+        {% endfor %}
+        <td>{{ row.accepted }} из {{ table.assignments|length }}</td>
+        <td>{{ row.quizzes_passed }} из {{ table.quizzes|length }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif group %}
+<p class="text-muted">В группе нет студентов.</p>
+{% else %}
+<p class="text-muted">Группы не созданы.</p>
+{% endif %}
+{% endblock %}

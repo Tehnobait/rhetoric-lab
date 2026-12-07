@@ -1,0 +1,10 @@
+﻿<form method="get" class="d-flex gap-2 align-items-center mb-3">
+  <label for="group-select" class="small text-muted">Группа</label>
+  <select id="group-select" name="group" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+    {% if allow_all %}<option value="">Все группы</option>{% endif %}
+    {% for item in groups %}
+      <option value="{{ item.pk }}" {% if group and item.pk == group.pk %}selected{% endif %}>{{ item }}</option>
+    {% endfor %}
+  </select>
+  <noscript><button class="btn btn-sm btn-outline-secondary">Показать</button></noscript>
+</form>

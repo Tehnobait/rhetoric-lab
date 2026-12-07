@@ -13,7 +13,7 @@
   </ul>
   {% url 'student:assignment' current.pk as transfer_url %}
   {% include "practice/_tempo_trainer.html" with assignment=current transfer_url=transfer_url %}
-  <p class="small text-muted">Темп считается по формуле: слова × 60 / секунды. Микрофон не используется.</p>
+  <p class="small text-muted">Темп считается по формуле: слова &times; 60 / секунды. Запись хранится в браузере, пока вы не отправите работу. Распознавания речи нет.</p>
 {% else %}
   <p class="text-muted">Текстов для чтения пока нет.</p>
 {% endif %}

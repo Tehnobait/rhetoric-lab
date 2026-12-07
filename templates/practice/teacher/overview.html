@@ -1,0 +1,47 @@
+﻿{% extends "practice/teacher/base.html" %}
+{% block title %}Кабинет преподавателя{% endblock %}
+{% block cabinet_main %}
+<h1 class="h3 mb-3">Кабинет преподавателя</h1>
+<div class="row g-2 mb-4">
+  {% for status, count in summary %}
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-value">{{ count }}</div>
+      {% include "practice/_status_badge.html" %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<section class="card mb-4">
+  <div class="card-header d-flex justify-content-between">
+    <span class="fw-semibold">Ждут проверки дольше всех</span>
+    <a href="{% url 'teacher:queue' %}">Вся очередь</a>
+  </div>
+  <ul class="list-group list-group-flush">
+    {% for sub in queue %}
+    <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+      <div>
+        <a href="{% url 'teacher:review' sub.pk %}">{{ sub.assignment.title }}</a>
+        <div class="small text-muted">{{ sub.student.last_name }} {{ sub.student.first_name }} · {{ sub.student.group|default:"без группы" }}</div>
+      </div>
+      <span class="small text-nowrap">{{ sub.submitted_at|date:"d.m.Y H:i" }}</span>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted">Новых работ нет.</li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="card">
+  <div class="card-header fw-semibold">Группы</div>
+  <ul class="list-group list-group-flush">
+    {% for group, count in groups %}
+    <li class="list-group-item d-flex justify-content-between">
+      <a href="{% url 'teacher:gradebook' %}?group={{ group.pk }}">{{ group }}</a>
+      <span class="text-muted small">студентов: {{ count }}</span>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted">Группы не созданы.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

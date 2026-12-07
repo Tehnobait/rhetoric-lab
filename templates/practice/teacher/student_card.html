@@ -1,0 +1,46 @@
+﻿{% extends "practice/teacher/base.html" %}
+{% block title %}{{ student_name }}{% endblock %}
+{% block cabinet_main %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">{{ student_name }}</h1>
+    <p class="text-muted mb-0">{{ student.group|default:"без группы" }} · {{ student.email|default:student.username }}</p>
+  </div>
+  <a class="btn btn-outline-primary btn-sm" href="{% url 'teacher:student_report' student.pk %}">Справка .docx</a>
+</div>
+<section class="card mb-4">
+  <div class="card-header fw-semibold">Практические задания</div>
+  <ul class="list-group list-group-flush">
+    {% for row in rows %}
+    <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+      <div>
+        {% if row.submission %}<a href="{% url 'teacher:review' row.submission.pk %}">{{ row.assignment.title }}</a>{% else %}{{ row.assignment.title }}{% endif %}
+        <div class="small text-muted">{{ row.assignment.topic.title }}</div>
+      </div>
+      <div class="text-end">
+        {% include "practice/_status_badge.html" with status=row.status %}
+        {% if row.submission.reviewed_at %}<div class="small">{{ row.submission.total_score }} / {{ row.assignment.max_total|default:0 }}</div>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="card">
+  <div class="card-header fw-semibold">Тесты</div>
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr><th>Тест</th><th class="text-end">Попыток</th><th class="text-end">Лучший %</th><th>Итог</th></tr></thead>
+      <tbody>
+        {% for row in quizzes %}
+        <tr>
+          <td>{{ row.quiz.title }}</td>
+          <td class="text-end">{{ row.attempts }}</td>
+          <td class="text-end">{{ row.best|default:"–" }}</td>
+          <td>{% if row.passed %}<span class="badge status-badge status-accepted">Зачтено</span>{% elif row.attempts %}<span class="badge status-badge status-rework">Не зачтено</span>{% else %}<span class="badge status-badge status-none">Не проходил</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

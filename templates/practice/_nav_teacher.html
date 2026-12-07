@@ -1,0 +1,21 @@
+﻿{% with current=request.resolver_match.url_name %}
+<ul class="nav-tree">
+  <li><a href="/">В начало</a></li>
+  <li>
+    <span class="nav-tree-title">Кабинет преподавателя</span>
+    <ul>
+      <li><a href="{% url 'teacher:overview' %}" class="{% if current == 'overview' %}active{% endif %}">Обзор</a></li>
+      <li><a href="{% url 'teacher:queue' %}" class="{% if current == 'queue' or current == 'review' %}active{% endif %}">Работы на проверке</a></li>
+      <li><a href="{% url 'teacher:gradebook' %}" class="{% if current == 'gradebook' or current == 'student' %}active{% endif %}">Ведомость группы</a></li>
+      <li><a href="{% url 'teacher:quiz_summary' %}" class="{% if current == 'quiz_summary' or current == 'quiz_questions' %}active{% endif %}">Сводка по тестам</a></li>
+    </ul>
+  </li>
+  <li>
+    <span class="nav-tree-title">Курс</span>
+    <ul>
+      <li><a href="{% url 'topic_list' %}">Темы курса</a></li>
+      {% if user.is_staff %}<li><a href="{% url 'admin:index' %}">Администрирование</a></li>{% endif %}
+    </ul>
+  </li>
+</ul>
+{% endwith %}

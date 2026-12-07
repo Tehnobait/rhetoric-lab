@@ -21,11 +21,13 @@
     </div>
     <div class="tempo-result mt-3 d-none" data-role="result"></div>
     <div class="mt-3 d-none" data-role="audio-wrap">
-      <div class="small fw-semibold mb-1">Ваша аудиозапись (прослушайте перед отправкой):</div>
+      <div class="small fw-semibold mb-1">{% if public %}Ваша пробная аудиозапись (прослушайте для самоконтроля):{% else %}Ваша аудиозапись (прослушайте перед отправкой):{% endif %}</div>
       <audio controls class="w-100" data-role="player"></audio>
     </div>
+    {% if not public %}
     <button type="button" class="btn btn-outline-primary mt-2 d-none" data-action="transfer">
       Перенести результат в форму сдачи
     </button>
+    {% endif %}
   </div>
 </div>
