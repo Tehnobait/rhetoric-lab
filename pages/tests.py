@@ -2,6 +2,7 @@
 from django.urls import reverse
 from django.utils import timezone
 
+from course.models import Topic
 from .models import Feedback, News
 
 
@@ -18,12 +19,15 @@ class PublicPagesTests(TestCase):
             title="Первое занятие", text="Текст",
             published_at=timezone.now(),
         )
+        cls.topic = Topic.objects.create(
+            title="Тестовая тема", slug="test-tema", is_published=True,
+        )
 
     # Формирует список всех 13 публичных адресов для проверки
     def all_urls(self):
         urls = [reverse(name) for name in self.URL_NAMES]
         urls.append(reverse("news_detail", args=[self.news.pk]))
-        urls.append(reverse("topic_detail", args=[1]))
+        urls.append(reverse("topic_detail", args=[self.topic.slug]))
         return urls
 
     def test_pages_open_without_login(self):
