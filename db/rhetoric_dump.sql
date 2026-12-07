@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict BaNQFJFS7IWvaaFiVg6cB0Lelw9geBvL7JdJYIxrihgytF0e1SgwVqFYkSdJsgA
+\restrict kDULvWrkq6czofFq27UmjbD33L9vUymQ69P0P3MsUFFwP0gGpfCfxSjR3rXHXRT
 
 -- Dumped from database version 17.12
 -- Dumped by pg_dump version 17.12
@@ -868,6 +868,7 @@ COPY public.accounts_role (id, code, name) FROM stdin;
 --
 
 COPY public.accounts_studygroup (id, name, year) FROM stdin;
+1	ТЕСТ-1	2027
 \.
 
 
@@ -877,8 +878,8 @@ COPY public.accounts_studygroup (id, name, year) FROM stdin;
 
 COPY public.accounts_user (id, password, last_login, is_superuser, username, first_name, last_name, email, is_staff, is_active, date_joined, patronymic, role_id, group_id) FROM stdin;
 3	pbkdf2_sha256$1000000$rzDRIvRARHSyySMvJta8BK$IzJ0Kv0xnP6EDQMLJPcYNYyKPRzSPm8921seaw6SeyM=	2026-12-07 14:48:28.749676+03	f	student2	Анатолий	Анатольев	anatoly@local.ru	f	t	2026-12-07 14:48:28.189681+03		3	\N
-1	pbkdf2_sha256$1000000$VCDvztOjaRiFeOfWhHhnS6$Xv7u24HtIXXJ4t6lSJgjkQxJOpFXq8W7bbneDl4Zpe8=	2026-12-07 18:18:46.581475+03	t	rhetoric			rhetoric@local.ru	t	t	2026-12-07 01:20:58.378578+03		\N	\N
-2	pbkdf2_sha256$1000000$7ycRa7ARqwNCdq3NzCYR6t$M7fwADl6sl9gF/7Odou79fcvEqtaeea1VzYc1oTOkmE=	2026-12-07 18:19:03.808657+03	f	student1	Иван	Иванов	ivanov@local.ru	f	t	2026-12-07 14:43:25.45813+03		3	\N
+1	pbkdf2_sha256$1000000$VCDvztOjaRiFeOfWhHhnS6$Xv7u24HtIXXJ4t6lSJgjkQxJOpFXq8W7bbneDl4Zpe8=	2026-12-07 19:42:49.211903+03	t	rhetoric			rhetoric@local.ru	t	t	2026-12-07 01:20:58.378578+03		\N	\N
+2	pbkdf2_sha256$1000000$7ycRa7ARqwNCdq3NzCYR6t$M7fwADl6sl9gF/7Odou79fcvEqtaeea1VzYc1oTOkmE=	2026-12-07 18:19:03+03	f	student1	Иван	Иванов	ivanov@local.ru	f	t	2026-12-07 14:43:25+03		3	1
 \.
 
 
@@ -1155,6 +1156,8 @@ COPY public.django_admin_log (id, action_time, object_id, object_repr, action_fl
 1	2026-12-07 13:55:27.246691+03	1	Хороший ли сайт?	1	[{"added": {}}]	22	1
 2	2026-12-07 13:56:59.659043+03	1	Хороший ли сайт?	3		22	1
 3	2026-12-07 13:59:24.399537+03	2	Хороший ли сайт?	1	[{"added": {}}]	22	1
+4	2026-12-07 19:45:26.36485+03	1	ТЕСТ-1	1	[{"added": {}}]	7	1
+5	2026-12-07 19:48:02.973582+03	2	Иван Иванов	2	[{"changed": {"fields": ["\\u0413\\u0440\\u0443\\u043f\\u043f\\u0430"]}}]	8	1
 \.
 
 
@@ -1241,7 +1244,7 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 --
 
 COPY public.django_session (session_key, session_data, expire_date) FROM stdin;
-a2le7w3906m08is9fipsj8bnk81njans	.eJxVjMEOwiAQRP-FsyEspVvq0Xu_gSwslaqBpLQn479Lkx70OG_ezFs42rfk9hpXt7C4Ci0uv8xTeMZ8FPygfC8ylLyti5eHIs-2yqlwfN1O9-8gUU1tjTONHaAegZDJavA2gtGgGtEKOsWM6IkttDDg0LNVPRnrZzZsVBCfL7OtNsQ:1xaaUZ:wocyibMrc1Jhl4TlT21PfAWQocfgMdwP4MCvp8TZOtU	2026-12-21 18:19:03.809774+03
+p836nvbdionmqo2swbh1qhq86xkn1pyb	.eJxVjEEOwiAQRe_C2pAygwVcuvcMZKYMtmogKe3KeHfbpAvd_vfef6tI6zLGtckcp6QuyqjT78Y0PKXsID2o3KsealnmifWu6IM2fatJXtfD_TsYqY1bjZh6yAMG9sG6Ds-UmZ3Y4Cx2PXsWEMaNgzEmG88ATBmBQgJJltTnC9jqN_Q:1xabnd:SN9iltPuJkc0DSnmzszH3cQFOExoDns1yCvc5daQ5n4	2026-12-21 19:42:49.213028+03
 \.
 
 
@@ -1318,6 +1321,10 @@ COPY public.practice_criterion (id, description, max_score, "position", task_typ
 --
 
 COPY public.practice_score (id, criterion_id, submission_id, value) FROM stdin;
+1	1	1	5
+2	2	1	3
+3	3	1	0
+4	4	1	0
 \.
 
 
@@ -1338,7 +1345,7 @@ COPY public.practice_status (id, code, "position", title) FROM stdin;
 --
 
 COPY public.practice_submission (id, text, file, teacher_comment, submitted_at, assignment_id, status_id, student_id, duration_sec, reviewed_at, reviewer_id, tempo_wpm) FROM stdin;
-1	Тест пройден	submissions/1/8857a4d7d5a04b0bb095cd812e13ba80.webm		2026-12-07 17:48:16.430221+03	1	2	2	70	\N	\N	129
+1	Тест пройден	submissions/1/8857a4d7d5a04b0bb095cd812e13ba80.webm	Ужасно!	2026-12-07 17:48:16.430221+03	1	3	2	70	2026-12-07 19:50:07.005919+03	1	129
 \.
 
 
@@ -1363,7 +1370,7 @@ SELECT pg_catalog.setval('public.accounts_role_id_seq', 3, true);
 -- Name: accounts_studygroup_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.accounts_studygroup_id_seq', 1, false);
+SELECT pg_catalog.setval('public.accounts_studygroup_id_seq', 1, true);
 
 
 --
@@ -1468,7 +1475,7 @@ SELECT pg_catalog.setval('public.course_topic_id_seq', 4, true);
 -- Name: django_admin_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.django_admin_log_id_seq', 3, true);
+SELECT pg_catalog.setval('public.django_admin_log_id_seq', 5, true);
 
 
 --
@@ -1531,7 +1538,7 @@ SELECT pg_catalog.setval('public.practice_criterion_id_seq', 8, true);
 -- Name: practice_score_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.practice_score_id_seq', 1, false);
+SELECT pg_catalog.setval('public.practice_score_id_seq', 4, true);
 
 
 --
@@ -2484,5 +2491,5 @@ ALTER TABLE ONLY public.practice_submission
 -- PostgreSQL database dump complete
 --
 
-\unrestrict BaNQFJFS7IWvaaFiVg6cB0Lelw9geBvL7JdJYIxrihgytF0e1SgwVqFYkSdJsgA
+\unrestrict kDULvWrkq6czofFq27UmjbD33L9vUymQ69P0P3MsUFFwP0gGpfCfxSjR3rXHXRT
 

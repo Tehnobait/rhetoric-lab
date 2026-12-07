@@ -3,6 +3,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from course.models import Topic
+from practice.models import Assignment, TaskType
 from .models import Feedback, News
 
 
@@ -46,3 +47,37 @@ class PublicPagesTests(TestCase):
         response = self.client.post(reverse("contacts"), data, follow=True)
         self.assertEqual(Feedback.objects.count(), 1)
         self.assertContains(response, "Сообщение отправлено")
+
+
+# Главная страница и публичный тренажёр
+class HomeAndTrainerTests(TestCase):
+    def test_home_shows_only_published_news(self):
+        News.objects.create(
+            title="Открыт приём работ",
+            text="Текст",
+            published_at=timezone.now(),
+        )
+        News.objects.create(
+            title="Черновик объявления",
+            text="Текст",
+            published_at=timezone.now(),
+            is_published=False,
+        )
+        response = self.client.get("/")
+        self.assertContains(response, "Открыт приём работ")
+        self.assertNotContains(response, "Черновик объявления")
+
+    def test_public_trainer_without_transfer(self):
+        topic = Topic.objects.create(
+            title="Тема", slug="tema", is_published=True
+        )
+        task_type = TaskType.objects.create(title="Чтение", needs_tempo=True)
+        Assignment.objects.create(
+            topic=topic,
+            task_type=task_type,
+            title="Чтение",
+            reading_text="Раз два",
+        )
+        response = self.client.get(reverse("trainer"))
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'data-action="transfer"')
