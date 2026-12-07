@@ -177,7 +177,6 @@ def submission_file(request, pk):
         raise PermissionDenied
     if not submission.file:
         raise Http404("Файл не прикреплён")
-    return FileResponse(
-        submission.file.open("rb"),
-        filename=os.path.basename(submission.file.name),
-    )
+    name = os.path.basename(submission.file.name)
+    kwargs = {"content_type": "audio/webm"} if name.endswith(".webm") else {}
+    return FileResponse(submission.file.open("rb"), filename=name, **kwargs)
