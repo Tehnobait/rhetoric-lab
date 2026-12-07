@@ -13,8 +13,8 @@ from course.models import Topic
 
 # Слово – буквы и цифры, дефис внутри слова допустим («кто-то»)
 WORD_RE = re.compile(r"\w+(?:-\w+)*")
-ALLOWED_EXTENSIONS = ["mp3", "m4a", "wav", "ogg", "pdf", "docx", "txt"]
-AUDIO_EXTENSIONS = {".mp3", ".m4a", ".wav", ".ogg"}
+ALLOWED_EXTENSIONS = ["mp3", "m4a", "wav", "ogg", "webm", "pdf", "docx", "txt"]
+AUDIO_EXTENSIONS = {".mp3", ".m4a", ".wav", ".ogg", ".webm"}
 
 
 # Считает слова в тексте; число попадает в data-words тренажёра

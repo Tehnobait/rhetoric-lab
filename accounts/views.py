@@ -50,4 +50,6 @@ def cabinet(request):
     role = getattr(request.user.role, "code", None)
     if request.user.is_superuser or role == "admin":
         return redirect("admin:index")
+    if role == "student":
+        return redirect("student:overview")
     return render(request, "accounts/cabinet.html", {"role": role})
