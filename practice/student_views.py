@@ -8,7 +8,10 @@ from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 
 from course.models import QuizAttempt
+from .exports import docx_response, student_report_document
 from .forms import SubmissionForm
+
+AUDIO_CONTENT_TYPES = {".webm": "audio/webm", ".m4a": "audio/mp4"}
 from .models import Assignment, Status, Submission
 from .permissions import is_teacher, role_required
 from .services import assignment_rows, save_submission
@@ -177,6 +180,18 @@ def submission_file(request, pk):
         raise PermissionDenied
     if not submission.file:
         raise Http404("Файл не прикреплён")
-    name = os.path.basename(submission.file.name)
-    kwargs = {"content_type": "audio/webm"} if name.endswith(".webm") else {}
-    return FileResponse(submission.file.open("rb"), filename=name, **kwargs)
+    ext = os.path.splitext(submission.file.name)[1].lower()
+    return FileResponse(
+        submission.file.open("rb"),
+        filename=os.path.basename(submission.file.name),
+        content_type=AUDIO_CONTENT_TYPES.get(ext),
+    )
+
+
+# Справка о прохождении курса для самого студента
+@role_required("student")
+def report(request):
+    return docx_response(
+        student_report_document(request.user),
+        f"spravka_{request.user.pk}.docx",
+    )

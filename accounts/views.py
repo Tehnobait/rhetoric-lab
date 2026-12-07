@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
 from django.shortcuts import redirect, render
 
+from practice.permissions import cabinet_url
 from .forms import LoginForm, StudentRegistrationForm
 
 
@@ -47,9 +48,11 @@ def register(request):
 # Перенаправление в личный кабинет или панель администратора по роли
 @login_required
 def cabinet(request):
-    role = getattr(request.user.role, "code", None)
-    if request.user.is_superuser or role == "admin":
-        return redirect("admin:index")
-    if role == "student":
-        return redirect("student:overview")
-    return render(request, "accounts/cabinet.html", {"role": role})
+    url = cabinet_url(request.user)
+    if url is None:
+        messages.warning(
+            request,
+            "Роль не назначена. Обратитесь к преподавателю курса.",
+        )
+        return redirect("/")
+    return redirect(url)

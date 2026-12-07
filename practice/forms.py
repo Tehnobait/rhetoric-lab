@@ -1,9 +1,9 @@
-﻿"""Форма сдачи практической работы."""
+﻿"""Формы практической части: сдача работы студентом и проверка преподавателем."""
 from django import forms
 from django.core.files.uploadedfile import UploadedFile
 
 from accounts.forms import BootstrapMixin
-from .models import Submission
+from .models import Status, Submission
 
 MAX_UPLOAD_MB = 20
 
@@ -51,3 +51,58 @@ class SubmissionForm(BootstrapMixin, forms.ModelForm):
                 "Добавьте текст ответа или прикрепите файл."
             )
         return data
+
+
+# Форма проверки: поле баллов на каждый критерий, решение и комментарий
+class ReviewForm(BootstrapMixin, forms.Form):
+    DECISIONS = [
+        ("", "– выберите –"),
+        (Status.ACCEPTED, "Зачесть"),
+        (Status.REWORK, "Вернуть на доработку"),
+    ]
+    decision = forms.ChoiceField(label="Решение", choices=DECISIONS)
+    comment = forms.CharField(
+        label="Комментарий для студента",
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 5}),
+    )
+
+    def __init__(self, *args, submission, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.criteria = list(
+            submission.assignment.task_type.criteria.order_by("position")
+        )
+        current = {s.criterion_id: s.value for s in submission.scores.all()}
+        # Поля добавляются после BootstrapMixin, поэтому класс задаём сами
+        for criterion in self.criteria:
+            self.fields[f"criterion_{criterion.pk}"] = forms.IntegerField(
+                label=criterion.title,
+                min_value=0,
+                max_value=criterion.max_score,
+                initial=current.get(criterion.pk),
+                widget=forms.NumberInput(attrs={"class": "form-control"}),
+            )
+        if not self.is_bound:
+            self.initial["comment"] = submission.teacher_comment
+            if submission.status.code in (Status.ACCEPTED, Status.REWORK):
+                self.initial["decision"] = submission.status.code
+
+    # Возврат на доработку без объяснения студенту не принимаем
+    def clean(self):
+        data = super().clean()
+        comment = (data.get("comment") or "").strip()
+        if data.get("decision") == Status.REWORK and not comment:
+            self.add_error(
+                "comment", "Объясните студенту, что нужно доработать."
+            )
+        return data
+
+    # Пары «критерий – поле» для шаблона
+    def criterion_rows(self):
+        return [(c, self[f"criterion_{c.pk}"]) for c in self.criteria]
+
+    # Баллы после проверки формы: {критерий: значение}
+    def scores(self):
+        return {
+            c: self.cleaned_data[f"criterion_{c.pk}"] for c in self.criteria
+        }

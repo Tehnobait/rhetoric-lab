@@ -12,4 +12,5 @@ urlpatterns = [
     path("quizzes/", views.quiz_results, name="quiz_results"),
     path("grades/", views.grades, name="grades"),
     path("files/<int:pk>/", views.submission_file, name="file"),
+    path("report/", views.report, name="report"),
 ]
