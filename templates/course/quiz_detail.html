@@ -1,0 +1,67 @@
+﻿{% extends "base.html" %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block breadcrumbs %}
+  {{ block.super }}
+  <li class="breadcrumb-item"><a href="{% url 'topic_list' %}">Темы курса</a></li>
+  <li class="breadcrumb-item"><a href="{{ quiz.topic.get_absolute_url }}">{{ quiz.topic.title }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ quiz.title }}</li>
+{% endblock %}
+{% block content %}
+<h1>{{ quiz.title }}</h1>
+{% if quiz.description %}<p>{{ quiz.description }}</p>{% endif %}
+<ul class="list-inline small text-muted">
+  <li class="list-inline-item">Проходной балл: {{ quiz.pass_percent }} %</li>
+  <li class="list-inline-item">
+    Осталось попыток:
+    {% if attempts_left is None %}без ограничений{% else %}{{ attempts_left }}{% endif %}
+  </li>
+</ul>
+{% if not has_questions %}
+  <div class="alert alert-info">В тесте пока нет вопросов.</div>
+{% elif form %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <fieldset class="quiz-question mb-4{% if field.errors %} is-invalid{% endif %}">
+        <legend class="fs-6 fw-semibold">{{ forloop.counter }}. {{ field.label }}</legend>
+        {% for option in field %}
+          <div class="form-check">
+            {{ option.tag }}
+            <label class="form-check-label" for="{{ option.id_for_label }}">{{ option.choice_label }}</label>
+          </div>
+        {% endfor %}
+        {% if field.errors %}
+          <div class="text-danger small mt-1">{{ field.errors|join:" " }}</div>
+        {% endif %}
+      </fieldset>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Отправить ответы</button>
+  </form>
+{% else %}
+  <div class="alert alert-warning">Попытки по этому тесту закончились.</div>
+{% endif %}
+{% if history %}
+  <h2 class="h5 mt-5">Мои попытки</h2>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead>
+        <tr><th>Дата</th><th>Верно</th><th>Результат</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for attempt in history %}
+          <tr>
+            <td>{{ attempt.created_at|date:"d.m.Y H:i" }}</td>
+            <td>{{ attempt.correct_count }} из {{ attempt.total_count }}</td>
+            <td>
+              <span class="badge {% if attempt.passed %}text-bg-success{% else %}text-bg-danger{% endif %}">
+                {{ attempt.percent }} %
+              </span>
+            </td>
+            <td><a href="{% url 'quiz_result' attempt.pk %}">Подробнее</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

@@ -12,7 +12,10 @@
 <dl>
   {% for term in terms %}
   <dt class="term-word">{{ term.word }}</dt>
-  <dd class="mb-3">{{ term.definition|linebreaksbr }}</dd>
+  <dd class="mb-3">
+    {{ term.definition|linebreaksbr }}
+    {% if term.source %}<div class="small text-muted">Источник: {{ term.source }}</div>{% endif %}
+  </dd>
   {% empty %}
   <p class="text-muted">Ничего не найдено.</p>
   {% endfor %}

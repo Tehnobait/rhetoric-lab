@@ -1,4 +1,62 @@
-﻿/* Уменьшенный шрифт навигации для размещения 11 пунктов в одну строку */
-.navbar .nav-link { font-size: .92rem; padding-left: .55rem; padding-right: .55rem; }
-.breadcrumb { background: #f1f3f5; padding: .5rem .9rem; border-radius: .375rem; }
+﻿:root {
+  --muiv-red: #9e1b32;
+  --muiv-red-dark: #7a1325;
+  --muiv-bg: #f6f7f9;
+  --muiv-border: #e2e6ec;
+}
+
+body {
+  background-color: var(--muiv-bg);
+  color: #1f242b;
+}
+
+.navbar-muiv { background-color: var(--muiv-red); }
+.navbar-muiv .nav-link {
+  font-size: .92rem;
+  padding-left: .55rem;
+  padding-right: .55rem;
+  color: rgba(255, 255, 255, .9);
+}
+.navbar-muiv .nav-link:hover,
+.navbar-muiv .nav-link.active {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: var(--muiv-red);
+  border-color: var(--muiv-red);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--muiv-red-dark);
+  border-color: var(--muiv-red-dark);
+}
+.btn-outline-primary {
+  color: var(--muiv-red);
+  border-color: var(--muiv-red);
+}
+.btn-outline-primary:hover {
+  background-color: var(--muiv-red);
+  border-color: var(--muiv-red);
+}
+a { color: var(--muiv-red); }
+a:hover { color: var(--muiv-red-dark); }
+
+.breadcrumb {
+  background: #ffffff;
+  border: 1px solid var(--muiv-border);
+  padding: .5rem .9rem;
+  border-radius: .375rem;
+}
+.card { border-color: var(--muiv-border); }
 .term-word { font-weight: 600; }
+
+.lecture-content {
+  max-width: 72ch;
+  line-height: 1.7;
+}
+.quiz-question.is-invalid {
+  border-left: 3px solid var(--bs-danger);
+  padding-left: 0.75rem;
+}

@@ -1,10 +1,47 @@
 ﻿{% extends "base.html" %}
-{% block title %}Тема №{{ pk }}{% endblock %}
-{% block breadcrumbs %}{{ block.super }}
-<li class="breadcrumb-item"><a href="{% url 'topic_list' %}">Темы</a></li>
-<li class="breadcrumb-item active" aria-current="page">Тема №{{ pk }}</li>
+{% block title %}{{ topic.title }}{% endblock %}
+{% block breadcrumbs %}
+  {{ block.super }}
+  <li class="breadcrumb-item"><a href="{% url 'topic_list' %}">Темы курса</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ topic.title }}</li>
 {% endblock %}
 {% block content %}
-<h1 class="h3">Тема №{{ pk }}</h1>
-<p class="text-muted">Раздел в разработке.</p>
+<h1>{{ topic.title }}</h1>
+{% if topic.description %}
+  <p class="lead">{{ topic.description }}</p>
+{% endif %}
+<h2 class="h4 mt-4">Лекции</h2>
+{% if lectures %}
+  <ol class="list-group list-group-numbered mb-4">
+    {% for lecture in lectures %}
+      <li class="list-group-item">
+        <a href="{{ lecture.get_absolute_url }}">{{ lecture.title }}</a>
+      </li>
+    {% endfor %}
+  </ol>
+{% else %}
+  <p class="text-muted">Лекций по теме пока нет.</p>
+{% endif %}
+<h2 class="h4">Тесты</h2>
+{% for quiz in quizzes %}
+  <div class="card mb-3">
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <div class="fw-semibold">{{ quiz.title }}</div>
+        <div class="small text-muted">
+          Проходной балл: {{ quiz.pass_percent }} % ·
+          Попыток: {% if quiz.max_attempts %}{{ quiz.max_attempts }}{% else %}без ограничений{% endif %}
+        </div>
+      </div>
+      {% if user.is_authenticated %}
+        <a href="{{ quiz.get_absolute_url }}" class="btn btn-primary">Пройти тест</a>
+      {% else %}
+        <a href="{% url 'login' %}?next={{ quiz.get_absolute_url|urlencode }}"
+           class="btn btn-outline-primary">Войдите, чтобы пройти тест</a>
+      {% endif %}
+    </div>
+  </div>
+{% empty %}
+  <p class="text-muted">Тестов по теме пока нет.</p>
+{% endfor %}
 {% endblock %}

@@ -1,0 +1,35 @@
+﻿{% extends "base.html" %}
+{% block title %}{{ lecture.title }}{% endblock %}
+{% block breadcrumbs %}
+  {{ block.super }}
+  <li class="breadcrumb-item"><a href="{% url 'topic_list' %}">Темы курса</a></li>
+  <li class="breadcrumb-item"><a href="{{ lecture.topic.get_absolute_url }}">{{ lecture.topic.title }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ lecture.title }}</li>
+{% endblock %}
+{% block content %}
+<article class="lecture-content">
+  <h1>{{ lecture.title }}</h1>
+  <p class="small text-muted">Обновлено {{ lecture.updated_at|date:"d.m.Y" }}</p>
+  {{ lecture.content|linebreaks }}
+  {% if lecture.source %}
+  <p class="small text-muted border-top pt-2 mt-4">
+    Источник:
+    {% if lecture.source_url %}
+      <a href="{{ lecture.source_url }}" target="_blank" rel="noopener">{{ lecture.source }}</a>
+    {% else %}
+      {{ lecture.source }}
+    {% endif %}
+  </p>
+  {% endif %}
+</article>
+<nav class="d-flex justify-content-between mt-4" aria-label="Навигация по лекциям">
+  {% if prev_lecture %}
+    <a href="{{ prev_lecture.get_absolute_url }}" class="btn btn-outline-secondary">&larr; {{ prev_lecture.title }}</a>
+  {% else %}<span></span>{% endif %}
+  {% if next_lecture %}
+    <a href="{{ next_lecture.get_absolute_url }}" class="btn btn-outline-secondary">{{ next_lecture.title }} &rarr;</a>
+  {% else %}
+    <a href="{{ lecture.topic.get_absolute_url }}" class="btn btn-outline-primary">К тестам по теме</a>
+  {% endif %}
+</nav>
+{% endblock %}

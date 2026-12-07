@@ -20,10 +20,10 @@
     </nav>
     {% block content %}{% endblock %}
   </main>
-  <div class="toast-container position-fixed top-0 end-0 p-3">
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
     {% for message in messages %}
     <div class="toast text-bg-{{ message.level_tag|default:'info' }} border-0"
-         role="alert" aria-live="assertive" data-bs-delay="5000">
+         role="alert" aria-live="assertive" data-bs-delay="8000">
       <div class="d-flex">
         <div class="toast-body">{{ message }}</div>
         <button type="button" class="btn-close btn-close-white me-2 m-auto"
@@ -42,3 +42,5 @@
   <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>
+
+
