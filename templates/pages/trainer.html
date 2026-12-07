@@ -1,9 +1,23 @@
 ﻿{% extends "base.html" %}
+{% load static %}
 {% block title %}Тренажёр темпа речи{% endblock %}
 {% block breadcrumbs %}{{ block.super }}
-<li class="breadcrumb-item active" aria-current="page">Тренажёр</li>
+<li class="breadcrumb-item active" aria-current="page">Тренажёр темпа речи</li>
 {% endblock %}
 {% block content %}
-<h1 class="h3">Тренажёр темпа речи</h1>
-<p class="text-muted">Раздел в разработке.</p>
+<h1 class="h3 mb-3">Тренажёр темпа речи</h1>
+{% if current %}
+  <ul class="nav nav-pills mb-3 flex-wrap">
+    {% for item in texts %}
+    <li class="nav-item"><a class="nav-link {% if item.pk == current.pk %}active{% endif %}" href="?a={{ item.pk }}">{{ item.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% include "practice/_tempo_trainer.html" with assignment=current public=True %}
+  <p class="small text-muted">Темп считается по формуле: слова &times; 60 / секунды. Запись с микрофона остаётся в браузере и на сервер не отправляется. Чтобы сдать работу преподавателю, войдите в личный кабинет.</p>
+{% else %}
+  <p class="text-muted">Текстов для чтения пока нет.</p>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/tempo.js' %}"></script>
 {% endblock %}

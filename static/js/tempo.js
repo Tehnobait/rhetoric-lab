@@ -11,6 +11,16 @@
     return m + ":" + (s < 10 ? "0" : "") + s;
   }
 
+  function fileExtension(mimeType) {
+    if (mimeType.indexOf("audio/mp4") === 0) {
+      return ".m4a";
+    }
+    if (mimeType.indexOf("ogg") !== -1) {
+      return ".ogg";
+    }
+    return ".webm";
+  }
+
   function verdict(wpm) {
     if (wpm < NORM_MIN) {
       return {text: "медленнее нормы", css: "tempo-slow"};
@@ -26,6 +36,7 @@
     var startBtn = box.querySelector('[data-action="start"]');
     var stopBtn = box.querySelector('[data-action="stop"]');
     var transferBtn = box.querySelector('[data-action="transfer"]');
+    var canTransfer = transferBtn !== null;
     var timer = box.querySelector('[data-role="timer"]');
     var micStatus = box.querySelector('[data-role="mic-status"]');
     var resultBox = box.querySelector('[data-role="result"]');
@@ -52,7 +63,9 @@
       stopBtn.disabled = false;
       resultBox.classList.add("d-none");
       audioWrap.classList.add("d-none");
-      transferBtn.classList.add("d-none");
+      if (canTransfer) {
+        transferBtn.classList.add("d-none");
+      }
       timerId = setInterval(function () {
         timer.textContent = formatTime((performance.now() - startedAt) / 1000);
       }, 250);
@@ -69,10 +82,11 @@
           mediaRecorder.onstop = function () {
             stream.getTracks().forEach(function (t) { t.stop(); });
             if (audioChunks.length > 0) {
-              var mime = mediaRecorder.mimeType || "audio/webm";
-              var ext = mime.indexOf("ogg") !== -1 ? "ogg" : "webm";
-              var blob = new Blob(audioChunks, {type: mime});
-              recordedFile = new File([blob], "speech_record." + ext, {type: mime});
+              var rawMime = mediaRecorder.mimeType || "audio/webm";
+              var cleanMime = rawMime.split(";")[0];
+              var ext = fileExtension(cleanMime);
+              var blob = new Blob(audioChunks, {type: cleanMime});
+              recordedFile = new File([blob], "speech_record" + ext, {type: cleanMime});
               player.src = URL.createObjectURL(blob);
               audioWrap.classList.remove("d-none");
             }
@@ -118,32 +132,36 @@
       resultBox.className = "tempo-result mt-3 " + v.css;
       resultBox.textContent = "Темп: " + wpm + " слов/мин (" + v.text +
         "). Время чтения: " + formatTime(seconds) + ".";
-      transferBtn.classList.remove("d-none");
+      if (canTransfer) {
+        transferBtn.classList.remove("d-none");
+      }
     });
 
-    transferBtn.addEventListener("click", function () {
-      if (!lastResult) {
-        return;
-      }
-      var wpmInput = document.getElementById("id_tempo_wpm");
-      var secInput = document.getElementById("id_duration_sec");
-      var fileInput = document.getElementById("id_file");
-      if (wpmInput && secInput) {
-        wpmInput.value = lastResult.wpm;
-        secInput.value = lastResult.sec;
-        if (recordedFile && fileInput && window.DataTransfer) {
-          var dt = new DataTransfer();
-          dt.items.add(recordedFile);
-          fileInput.files = dt.files;
+    if (canTransfer) {
+      transferBtn.addEventListener("click", function () {
+        if (!lastResult) {
+          return;
         }
-        wpmInput.closest("form").scrollIntoView({behavior: "smooth"});
-        return;
-      }
-      if (box.dataset.transferUrl) {
-        window.location.href = box.dataset.transferUrl +
-          "?wpm=" + lastResult.wpm + "&sec=" + lastResult.sec;
-      }
-    });
+        var wpmInput = document.getElementById("id_tempo_wpm");
+        var secInput = document.getElementById("id_duration_sec");
+        var fileInput = document.getElementById("id_file");
+        if (wpmInput && secInput) {
+          wpmInput.value = lastResult.wpm;
+          secInput.value = lastResult.sec;
+          if (recordedFile && fileInput && window.DataTransfer) {
+            var dt = new DataTransfer();
+            dt.items.add(recordedFile);
+            fileInput.files = dt.files;
+          }
+          wpmInput.closest("form").scrollIntoView({behavior: "smooth"});
+          return;
+        }
+        if (box.dataset.transferUrl) {
+          window.location.href = box.dataset.transferUrl +
+            "?wpm=" + lastResult.wpm + "&sec=" + lastResult.sec;
+        }
+      });
+    }
   }
 
   document.querySelectorAll(".tempo-trainer").forEach(initTrainer);

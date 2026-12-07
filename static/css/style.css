@@ -101,3 +101,57 @@ a:hover { color: var(--muiv-red-dark); }
   border-left: 3px solid #9e1b32;
   padding: .5rem .75rem;
 }
+
+/* Главная страница по образцу портала МУИВ */
+.home-hero { background: #fff; border: 1px solid #e2e6ec; }
+.home-kicker {
+  color: #9e1b32; font-weight: 600; font-size: .85rem;
+  text-transform: uppercase; letter-spacing: .05em; margin-bottom: .5rem;
+}
+.section-card {
+  display: block; height: 100%; padding: 1.25rem;
+  background: #fff; border: 1px solid #e2e6ec; border-top: 3px solid #9e1b32;
+  border-radius: .5rem; color: inherit; text-decoration: none;
+  transition: box-shadow .15s;
+}
+.section-card:hover { color: inherit; box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .08); }
+.section-card h3 { color: #9e1b32; }
+.facts-band { background: #9e1b32; color: #fff; }
+.fact-value { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.fact-label { font-size: .9rem; opacity: .85; }
+.news-card {
+  background: #fff; border: 1px solid #e2e6ec;
+  border-radius: .5rem; padding: 1rem 1.25rem;
+}
+.news-date {
+  display: block; margin-bottom: .35rem;
+  color: #9e1b32; font-size: .85rem; font-weight: 600;
+}
+
+/* Кабинет преподавателя */
+.review-criteria input { max-width: 6rem; }
+.gradebook th, .gradebook td { white-space: nowrap; font-size: .9rem; }
+.gradebook .sticky-col { position: sticky; left: 0; z-index: 1; background: #fff; }
+
+/* Активная вкладка выбора текста в тренажёре */
+.nav-pills .nav-link { color: #9e1b32; }
+.nav-pills .nav-link.active { background-color: #9e1b32; color: #fff; }
+
+/* Отключённая основная кнопка в бордовой гамме */
+.btn-primary:disabled, .btn-primary.disabled {
+  background-color: #c98693;
+  border-color: #c98693;
+}
+
+/* Состояния нажатия и фокуса кнопок строго в бордовой гамме */
+.btn-primary, .btn-outline-primary {
+  --bs-btn-active-bg: #7a1325;
+  --bs-btn-active-border-color: #7a1325;
+  --bs-btn-active-color: #fff;
+  --bs-btn-focus-shadow-rgb: 158, 27, 50;
+}
+.btn-primary:active, .btn-outline-primary:active {
+  background-color: #7a1325 !important;
+  border-color: #7a1325 !important;
+  color: #fff !important;
+}

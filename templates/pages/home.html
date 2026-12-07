@@ -1,22 +1,73 @@
 ﻿{% extends "base.html" %}
-{% block title %}Главная{% endblock %}
-{% block breadcrumbs %}
-<li class="breadcrumb-item active" aria-current="page">Главная</li>
-{% endblock %}
+{% block title %}Риторика – электронный учебный курс{% endblock %}
 {% block content %}
-<h1 class="h3">Учебное приложение по риторике</h1>
-<p>Лекции, тесты и практические задания по дисциплине «Риторика» в одном месте.
-  Студент сдаёт выступления онлайн, преподаватель проверяет их по критериям.</p>
-<div class="row g-3 mb-4">
-  <div class="col-md-4"><a class="card card-body h-100 text-decoration-none" href="{% url 'topic_list' %}">Темы курса</a></div>
-  <div class="col-md-4"><a class="card card-body h-100 text-decoration-none" href="{% url 'trainer' %}">Тренажёр темпа речи</a></div>
-  <div class="col-md-4"><a class="card card-body h-100 text-decoration-none" href="{% url 'glossary' %}">Словарь терминов</a></div>
-</div>
-<h2 class="h5">Объявления</h2>
-{% for item in news %}
-<p class="mb-1"><a href="{% url 'news_detail' item.pk %}">{{ item.title }}</a>
-  <span class="text-muted small">{{ item.published_at|date:"d.m.Y" }}</span></p>
-{% empty %}
-<p class="text-muted">Объявлений пока нет.</p>
-{% endfor %}
+<section class="home-hero rounded-3 mb-4">
+  <div class="p-4 p-md-5">
+    <div class="col-lg-9 px-0">
+      <p class="home-kicker">Электронный учебный курс</p>
+      <h1 class="display-6 fw-semibold mb-3">Риторика и культура публичной речи</h1>
+      <p class="lead mb-4">Лекции по вузовским учебникам риторики, тесты по тексту лекций, тренажёр темпа речи и практические задания. Работы проверяет преподаватель курса.</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary btn-lg" href="{% url 'topic_list' %}">Перейти к темам</a>
+        {% if cabinet_url %}
+          <a class="btn btn-outline-primary btn-lg" href="{{ cabinet_url }}">Личный кабинет</a>
+        {% elif not user.is_authenticated %}
+          <a class="btn btn-outline-primary btn-lg" href="{% url 'login' %}">Войти</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mb-5">
+  <h2 class="h4 mb-3">Популярные разделы</h2>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <a class="section-card" href="{% url 'topic_list' %}">
+        <h3 class="h5">Темы курса</h3>
+        <p class="mb-0 text-muted">Лекции с указанием учебника-источника и тесты по каждой теме.</p>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a class="section-card" href="{% url 'trainer' %}">
+        <h3 class="h5">Тренажёр темпа речи</h3>
+        <p class="mb-0 text-muted">Прочитайте текст вслух и сравните свой темп с нормой 110–140 слов в минуту.</p>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a class="section-card" href="{% url 'glossary' %}">
+        <h3 class="h5">Словарь терминов</h3>
+        <p class="mb-0 text-muted">Определения риторических терминов из словарей и учебников.</p>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="facts-band rounded-3 p-4 mb-5">
+  <h2 class="h5 mb-3">Курс в цифрах и фактах</h2>
+  <div class="row row-cols-2 row-cols-md-5 g-3">
+    <div class="col"><div class="fact-value">{{ topics_count }}</div><div class="fact-label">тем курса</div></div>
+    <div class="col"><div class="fact-value">{{ lectures_count }}</div><div class="fact-label">лекций</div></div>
+    <div class="col"><div class="fact-value">{{ quizzes_count }}</div><div class="fact-label">тестов</div></div>
+    <div class="col"><div class="fact-value">{{ terms_count }}</div><div class="fact-label">терминов в словаре</div></div>
+    <div class="col"><div class="fact-value">110–140</div><div class="fact-label">слов/мин – целевой темп</div></div>
+  </div>
+</section>
+<section class="mb-4">
+  <div class="d-flex justify-content-between align-items-baseline mb-3">
+    <h2 class="h4 mb-0">Анонсы и объявления</h2>
+    <a href="{% url 'news_list' %}">Все объявления &rarr;</a>
+  </div>
+  <div class="row g-3">
+    {% for item in published_news %}
+    <div class="col-md-4">
+      <article class="news-card h-100">
+        <time class="news-date" datetime="{{ item.published_at|date:'c' }}">{{ item.published_at|date:"j E Y" }}</time>
+        <h3 class="h6"><a href="{% url 'news_detail' item.pk %}">{{ item.title }}</a></h3>
+        <p class="small text-muted mb-0">{{ item.text|truncatewords:25 }}</p>
+      </article>
+    </div>
+    {% empty %}
+    <p class="text-muted">Объявлений пока нет.</p>
+    {% endfor %}
+  </div>
+</section>
 {% endblock %}
