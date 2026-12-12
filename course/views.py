@@ -4,6 +4,7 @@ from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 
+from practice.permissions import is_teacher
 from .forms import QuizForm
 from .models import Lecture, Quiz, QuizAttempt, Topic
 from .services import attempts_left, grade_attempt
@@ -98,7 +99,7 @@ def quiz_result(request, pk):
     attempt = get_object_or_404(
         QuizAttempt.objects.select_related("quiz__topic", "user"), pk=pk
     )
-    if attempt.user != request.user and not request.user.is_staff:
+    if attempt.user != request.user and not is_teacher(request.user):
         raise PermissionDenied
     answers = (
         attempt.answers.select_related("question")
