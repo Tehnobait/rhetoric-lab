@@ -4,6 +4,7 @@ from io import BytesIO
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
+from course.models import Quiz, QuizAttempt, Topic
 from docx import Document
 
 from accounts.models import Role, StudyGroup
@@ -118,3 +119,24 @@ class TeacherCabinetTests(TestCase):
     def test_quiz_summary_opens(self):
         response = self.client.get(reverse("teacher:quiz_summary"))
         self.assertEqual(response.status_code, 200)
+
+    def test_quiz_summary_with_attempts_opens(self):
+        quiz = Quiz.objects.create(
+            topic=self.submission.assignment.topic,
+            title="Тест по риторике",
+            is_published=True,
+        )
+        QuizAttempt.objects.create(
+            user=self.student,
+            quiz=quiz,
+            correct_count=4,
+            total_count=5,
+            percent=80,
+            passed=True,
+        )
+        response = self.client.get(reverse("teacher:quiz_summary"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Тест по риторике")
+        self.assertContains(
+            response, reverse("teacher:quiz_questions", args=[quiz.pk])
+        )

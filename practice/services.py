@@ -251,7 +251,7 @@ def quiz_summary_rows(group=None):
         )
     }
     return [
-        {"quiz": quiz, **stats.get(quiz.pk, {})}
+        {**stats.get(quiz.pk, {}), "quiz": quiz}
         for quiz in published_quizzes()
     ]
 

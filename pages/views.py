@@ -3,6 +3,7 @@ from django.db.models import Q
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 
+from accounts.models import Role, User
 from course.models import Lecture, Quiz, Topic
 from practice.permissions import cabinet_url
 from practice.services import tempo_texts
@@ -70,7 +71,7 @@ def glossary(request):
 def news_list(request):
     paginator = Paginator(News.objects.filter(is_published=True), 10)
     page_obj = paginator.get_page(request.GET.get("page"))
-    return render(request, "pages/news_list.html", {"page_obj": page_obj})
+    return render(request, "pages/news_list.html", {"page": page_obj})
 
 
 # Карточка отдельного объявления
@@ -87,7 +88,10 @@ def faq(request):
 
 # Преподаватели курса
 def teachers(request):
-    return render(request, "pages/teachers.html")
+    people = User.objects.filter(
+        role__code=Role.TEACHER, is_active=True
+    ).order_by("last_name", "first_name", "username")
+    return render(request, "pages/teachers.html", {"people": people})
 
 
 # Форма обратной связи
