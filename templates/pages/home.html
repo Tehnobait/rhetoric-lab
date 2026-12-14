@@ -6,7 +6,7 @@
     <div class="col-lg-9 px-0">
       <p class="home-kicker">Электронный учебный курс</p>
       <h1 class="display-6 fw-semibold mb-3">Риторика и культура публичной речи</h1>
-      <p class="lead mb-4">Лекции по вузовским учебникам риторики, тесты по тексту лекций, тренажёр темпа речи и практические задания. Работы проверяет преподаватель курса.</p>
+      <p class="lead mb-4">Лекции, тесты, тренажер темпа речи и практические задания. Работы проверяет преподаватель курса.</p>
       <div class="d-flex gap-2 flex-wrap">
         <a class="btn btn-primary btn-lg" href="{% url 'topic_list' %}">Перейти к темам</a>
         {% if cabinet_url %}
@@ -42,7 +42,7 @@
   </div>
 </section>
 <section class="facts-band rounded-3 p-4 mb-5">
-  <h2 class="h5 mb-3">Курс в цифрах и фактах</h2>
+  <h2 class="h5 mb-3">Наполнение курса</h2>
   <div class="row row-cols-2 row-cols-md-5 g-3">
     <div class="col"><div class="fact-value">{{ topics_count }}</div><div class="fact-label">тем курса</div></div>
     <div class="col"><div class="fact-value">{{ lectures_count }}</div><div class="fact-label">лекций</div></div>

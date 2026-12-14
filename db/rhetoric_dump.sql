@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict kDULvWrkq6czofFq27UmjbD33L9vUymQ69P0P3MsUFFwP0gGpfCfxSjR3rXHXRT
+\restrict V6gYZ4nH46jhRh4RnvucTgGug7LKtDV87evfCOB5F7LpUGckqegdex7tLEh3f8q
 
 -- Dumped from database version 17.12
 -- Dumped by pg_dump version 17.12
@@ -869,6 +869,7 @@ COPY public.accounts_role (id, code, name) FROM stdin;
 
 COPY public.accounts_studygroup (id, name, year) FROM stdin;
 1	ТЕСТ-1	2027
+2	ДЕМО-1	2026
 \.
 
 
@@ -878,8 +879,10 @@ COPY public.accounts_studygroup (id, name, year) FROM stdin;
 
 COPY public.accounts_user (id, password, last_login, is_superuser, username, first_name, last_name, email, is_staff, is_active, date_joined, patronymic, role_id, group_id) FROM stdin;
 3	pbkdf2_sha256$1000000$rzDRIvRARHSyySMvJta8BK$IzJ0Kv0xnP6EDQMLJPcYNYyKPRzSPm8921seaw6SeyM=	2026-12-07 14:48:28.749676+03	f	student2	Анатолий	Анатольев	anatoly@local.ru	f	t	2026-12-07 14:48:28.189681+03		3	\N
-1	pbkdf2_sha256$1000000$VCDvztOjaRiFeOfWhHhnS6$Xv7u24HtIXXJ4t6lSJgjkQxJOpFXq8W7bbneDl4Zpe8=	2026-12-07 19:42:49.211903+03	t	rhetoric			rhetoric@local.ru	t	t	2026-12-07 01:20:58.378578+03		\N	\N
-2	pbkdf2_sha256$1000000$7ycRa7ARqwNCdq3NzCYR6t$M7fwADl6sl9gF/7Odou79fcvEqtaeea1VzYc1oTOkmE=	2026-12-07 18:19:03+03	f	student1	Иван	Иванов	ivanov@local.ru	f	t	2026-12-07 14:43:25+03		3	1
+4	pbkdf2_sha256$1000000$cSmelglHy746zJy7FP7FU4$eRLaFkF53uoci2XL2AteK3imXjlUbLavyNJ1mJuRCjM=	\N	t	admin	Администратор	Курса		t	t	2026-12-07 22:19:05.354161+03		1	\N
+5	pbkdf2_sha256$1000000$2qyhluqed8B1iSmccajkbv$nIBpcO/nyMgxacHKCGysm2WRGyRAXxXiU00JEHNTCig=	2026-12-09 14:31:01.623914+03	f	teacher1	Ирина	Соколова		f	t	2026-12-07 22:19:05.779881+03		2	\N
+2	pbkdf2_sha256$1000000$yz3ifjDiGRrU8eRT0sVBAD$XyXBFVXFJIdFVM93SJa7/nXobJFr9bWt8f8/pQIzoS8=	2026-12-09 14:31:35.786521+03	f	student1	Дмитрий	Орлов	ivanov@local.ru	f	t	2026-12-07 14:43:25+03		3	2
+1	pbkdf2_sha256$1000000$VCDvztOjaRiFeOfWhHhnS6$Xv7u24HtIXXJ4t6lSJgjkQxJOpFXq8W7bbneDl4Zpe8=	2026-12-09 15:09:42.060534+03	t	rhetoric			rhetoric@local.ru	t	t	2026-12-07 01:20:58.378578+03		\N	\N
 \.
 
 
@@ -1052,6 +1055,10 @@ COPY public.auth_permission (id, name, content_type_id, codename) FROM stdin;
 --
 
 COPY public.course_attemptanswer (id, is_correct, question_id, attempt_id) FROM stdin;
+1	t	8	1
+2	f	9	1
+3	t	10	1
+4	t	11	1
 \.
 
 
@@ -1060,6 +1067,12 @@ COPY public.course_attemptanswer (id, is_correct, question_id, attempt_id) FROM 
 --
 
 COPY public.course_attemptanswer_choices (id, attemptanswer_id, choice_id) FROM stdin;
+1	1	23
+2	2	26
+3	2	27
+4	3	30
+5	4	33
+6	4	34
 \.
 
 
@@ -1135,6 +1148,7 @@ COPY public.course_quiz (id, title, description, pass_percent, max_attempts, "po
 --
 
 COPY public.course_quizattempt (id, correct_count, total_count, percent, passed, created_at, quiz_id, user_id) FROM stdin;
+1	3	4	75	t	2026-12-09 15:46:46.230003+03	3	1
 \.
 
 
@@ -1244,7 +1258,6 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 --
 
 COPY public.django_session (session_key, session_data, expire_date) FROM stdin;
-p836nvbdionmqo2swbh1qhq86xkn1pyb	.eJxVjEEOwiAQRe_C2pAygwVcuvcMZKYMtmogKe3KeHfbpAvd_vfef6tI6zLGtckcp6QuyqjT78Y0PKXsID2o3KsealnmifWu6IM2fatJXtfD_TsYqY1bjZh6yAMG9sG6Ds-UmZ3Y4Cx2PXsWEMaNgzEmG88ATBmBQgJJltTnC9jqN_Q:1xabnd:SN9iltPuJkc0DSnmzszH3cQFOExoDns1yCvc5daQ5n4	2026-12-21 19:42:49.213028+03
 \.
 
 
@@ -1370,7 +1383,7 @@ SELECT pg_catalog.setval('public.accounts_role_id_seq', 3, true);
 -- Name: accounts_studygroup_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.accounts_studygroup_id_seq', 1, true);
+SELECT pg_catalog.setval('public.accounts_studygroup_id_seq', 2, true);
 
 
 --
@@ -1384,7 +1397,7 @@ SELECT pg_catalog.setval('public.accounts_user_groups_id_seq', 1, false);
 -- Name: accounts_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.accounts_user_id_seq', 3, true);
+SELECT pg_catalog.setval('public.accounts_user_id_seq', 5, true);
 
 
 --
@@ -1419,14 +1432,14 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 124, true);
 -- Name: course_attemptanswer_choices_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.course_attemptanswer_choices_id_seq', 1, false);
+SELECT pg_catalog.setval('public.course_attemptanswer_choices_id_seq', 6, true);
 
 
 --
 -- Name: course_attemptanswer_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.course_attemptanswer_id_seq', 1, false);
+SELECT pg_catalog.setval('public.course_attemptanswer_id_seq', 4, true);
 
 
 --
@@ -1461,7 +1474,7 @@ SELECT pg_catalog.setval('public.course_quiz_id_seq', 4, true);
 -- Name: course_quizattempt_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.course_quizattempt_id_seq', 1, false);
+SELECT pg_catalog.setval('public.course_quizattempt_id_seq', 1, true);
 
 
 --
@@ -2491,5 +2504,5 @@ ALTER TABLE ONLY public.practice_submission
 -- PostgreSQL database dump complete
 --
 
-\unrestrict kDULvWrkq6czofFq27UmjbD33L9vUymQ69P0P3MsUFFwP0gGpfCfxSjR3rXHXRT
+\unrestrict V6gYZ4nH46jhRh4RnvucTgGug7LKtDV87evfCOB5F7LpUGckqegdex7tLEh3f8q
 

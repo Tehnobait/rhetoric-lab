@@ -58,18 +58,23 @@
 5. Применить миграции, создать тестовые учётные записи и запустить сервер:
    ```bash
    python manage.py migrate
-   python manage.py create_demo_users --password "<пароль>"
+   python manage.py seed_course
+   python manage.py seed_practice
+   python manage.py create_demo_users 
    python manage.py runserver
    ```
 
-После этого можно войти в систему под учётными записями `admin`, `teacher1` и `student1` с паролем из последней команды.
-
+После этого можно войти в систему под учётными записями `admin`, `teacher1` и `student1` 
+python manage.py create_demo_users --password "<пароль>" позволяет задать свой пароль для входа
+Пароль по умолчанию в файле .env DEMO_PASSWORD= (совпадает с паролем в отчете по практике)
 ## Команды
 
-| Команда | Назначение |
-|---|---|
-| `python manage.py runserver` | Запуск сервера разработки |
-| `python manage.py migrate` | Применение миграций |
-| `python manage.py collectstatic --noinput` | Сборка статики для WhiteNoise |
-| `python manage.py create_demo_users` | Создание или обновление учётных записей `admin`, `teacher1`, `student1` |
-| `python manage.py test` | Запуск автотестов (32 теста) |
+| Команда                                    | Назначение                                                              |
+|--------------------------------------------|-------------------------------------------------------------------------|
+| `python manage.py runserver`               | Запуск сервера разработки                                               |
+| `python manage.py migrate`                 | Применение миграций                                                     |
+| `python manage.py collectstatic --noinput` | Сборка статики для WhiteNoise                                           |
+| `python manage.py seed_course`             | Загрузка стартовых тем, лекций, тестов, словаря, объявлений и FAQ       |
+| `python manage.py seed_practice`           | Загрузка типов заданий, критериев оценивания и практических заданий     |
+| `python manage.py create_demo_users`       | Создание или обновление учётных записей `admin`, `teacher1`, `student1` |
+| `python manage.py test`                    | Запуск автотестов (33 теста)                                            |
